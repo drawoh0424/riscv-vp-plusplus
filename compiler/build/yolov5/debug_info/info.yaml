@@ -1,0 +1,49 @@
+input_info:
+- name: NTensor_2
+  shape:
+  - 1024
+  - 1024
+  - 1
+  type: uint8
+  scale:
+  - 1
+  addr: 1048576
+output_info:
+- name: NTensor_3
+  shape:
+  - 128
+  - 128
+  - 18
+  type: int8
+  scale:
+  - 1
+  addr: 2097152
+- name: NTensor_4
+  shape:
+  - 64
+  - 64
+  - 18
+  type: int8
+  scale:
+  - 1
+  addr: 2392064
+- name: NTensor_5
+  shape:
+  - 32
+  - 32
+  - 18
+  type: int8
+  scale:
+  - 1
+  addr: 2465792
+prof_config:
+  prof_syst_size: 8
+  prof_load_size: 151880
+  prof_save_size: 86528
+  prof_conv_size: 10840
+  prof_misc_size: 1624
+total_io_size: 18214912
+total_wgt_size: 7802880
+total_inst_bin_size: 462376
+total_prof_size: 250880
+total_ddr_size: 26731048

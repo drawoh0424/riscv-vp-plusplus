@@ -19,5 +19,8 @@ nbproject/
 sw/**/*.o
 .vscode/
 .idea/
-compiler/build/
 compiler/docker/ndk-pi2star-cuda11.3.tar.gz
+!compiler/build/
+!compiler/build/**
+!compiler/build/**/*.bin
+compiler/build/unet/unet.mram.bin

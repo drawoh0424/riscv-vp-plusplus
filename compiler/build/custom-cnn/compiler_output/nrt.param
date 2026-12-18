@@ -1,0 +1,12 @@
+# 2026-12-08 06:40:17
+# version: 2.9.0, commit: a87177d
+20240927
+N1-816-F 1 NTensor_1 1 input.16 1053696 0 0
+4 4
+smap_0             0|1|1053696,NTensor_2|1048576,NTensor_3|1052672 1|0|12288,NTensor_1|0,input.16|0 
+smap_1             0|1|1053696,NTensor_2|1048576,NTensor_3|1052672 1|0|12288,NTensor_1|0,input.16|0 
+smap_2             0|1|1053696,NTensor_2|1048576,NTensor_3|1052672 1|0|12288,NTensor_1|0,input.16|0 
+Input              Insert_Input_0           0 1 NTensor_1 weight_size=0 output_shape=3,32,32,3 output_data_type=1
+OpenQuantize       OpenQuantize_1           1 1 NTensor_1 NTensor_2 axis=0 data_type=3 scale_data_size=1 zero_point_data_size=1 weight_size=5 output_shape=3,32,32,3 output_data_type=3
+OpenBinary         Binary_2                 1 1 NTensor_2 NTensor_3 npu_arch_num=2 core_num=1 total_ddr_size=1083056 total_io_size=1053696 total_wgt_size=24576 total_constant_size=0 total_inst_bin_size=3128 total_inst_asm_size=0 total_prof_size=1656 prof_syst_size=8 prof_load_size=904 prof_save_size=640 prof_conv_size=104 prof_misc_size=0 load_fmp_size_from_ddr=3072 load_wgt_size_from_ddr=2000 save_fmp_size_to_ddr=1024 load_fmp_size_from_sram=24576 save_fmp_size_to_sram=24576 input_offset=1048576 output_offset=1052672 constant_offset=0 weight_size=27704 output_shape=3,16,16,4 output_data_type=2
+OpenDequantize     OpenDequantize_1         1 1 NTensor_3 input.16 axis=1 data_type=2 scale_data_size=1 zero_point_data_size=1 weight_size=5 output_shape=3,16,16,4 output_data_type=1

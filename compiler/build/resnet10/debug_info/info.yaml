@@ -1,0 +1,29 @@
+input_info:
+- name: NTensor_11
+  shape:
+  - 224
+  - 224
+  - 3
+  type: uint8
+  scale:
+  - 1
+  addr: 1048576
+output_info:
+- name: NTensor_12
+  shape:
+  - 10
+  type: int8
+  scale:
+  - 1
+  addr: 1200128
+prof_config:
+  prof_syst_size: 8
+  prof_load_size: 20968
+  prof_save_size: 5784
+  prof_conv_size: 1128
+  prof_misc_size: 1280
+total_io_size: 1200138
+total_wgt_size: 11427840
+total_inst_bin_size: 49004
+total_prof_size: 29168
+total_ddr_size: 12706150
