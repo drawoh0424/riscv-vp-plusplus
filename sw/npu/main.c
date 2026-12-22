@@ -99,7 +99,7 @@ typedef struct {
     uint32_t prof_size;
     uint32_t image_size;
     uint32_t checksum;
-} runtime_task_desc_t;
+} runtime_task_desc_t; //发起一次npu任务需要19个任务描述符
 
 static uint32_t runtime_desc_checksum(const volatile runtime_task_desc_t *desc) {
     const volatile uint32_t *w = (const volatile uint32_t *)desc;
@@ -183,13 +183,13 @@ int main(void) {
     volatile uint8_t *src = (volatile uint8_t *)SRC_ADDR;
     volatile uint8_t *dst = (volatile uint8_t *)DST_ADDR;
 #endif
-    volatile runtime_task_desc_t *runtime = (volatile runtime_task_desc_t *)RUNTIME_TASK_ADDR;
+    volatile runtime_task_desc_t *runtime = (volatile runtime_task_desc_t *)RUNTIME_TASK_ADDR; //从0x60000000获取这19个任务描述符
 
 #if NPU_USE_IRQ
-    register_interrupt_handler(NPU_IRQ_ID, npu_irq_handler);
+    register_interrupt_handler(NPU_IRQ_ID, npu_irq_handler); //目前未开启NPU的中断
 #endif
 
-#if NPU_ENABLE_MEMCPY_SELFTEST
+#if NPU_ENABLE_MEMCPY_SELFTEST //这一段纯没用
     for (int i = 0; i < COPY_LEN; ++i) {
         src[i] = (uint8_t)(i ^ 0x5A);
         dst[i] = 0;
