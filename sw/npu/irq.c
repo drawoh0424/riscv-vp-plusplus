@@ -23,13 +23,13 @@ void level_1_interrupt_handler(uint32_t cause) {
 	switch (cause & 0xf) {
 		case RISCV_MACHINE_EXTERNAL_INTERRUPT: {
 			// claim and get interrupt number from PLIC
-			uint32_t irq_id = *PLIC_CLAIM_AND_RESPONSE_REGISTER;
+			uint32_t irq_id = *PLIC_CLAIM_AND_RESPONSE_REGISTER; //读这个寄存器，领取一个待处理的中断，获得中断源编号
 
 			// call interrupt associated with irq_id
 			irq_handler_table[irq_id]();
 
 			// signal interrupt completion to PLIC (resets pending)
-			*PLIC_CLAIM_AND_RESPONSE_REGISTER = irq_id;
+			*PLIC_CLAIM_AND_RESPONSE_REGISTER = irq_id; //重写这个寄存器，意思是通知 PLIC，该编号的中断已经处理完毕
 
 			return;
 		}
