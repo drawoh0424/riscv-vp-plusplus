@@ -1,4 +1,3 @@
-[![RISC-V VP++ logo](doc/logo/preview/riscv_vp_plusplus_logo.png)](#logos)
 
 # RISC-V VP++
 
